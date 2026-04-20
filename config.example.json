@@ -1,0 +1,11 @@
+{
+  "anthropic_api_key": "${ANTHROPIC_API_KEY}",
+  "github_token": "${GITHUB_TOKEN}",
+  "jira_url": "https://company.atlassian.net",
+  "jira_username": "${JIRA_USERNAME}",
+  "jira_api_token": "${JIRA_API_TOKEN}",
+  "repo_path": "./target-repo",
+  "output_dir": "./vulnerability_logs",
+  "jira_project_key": "INFRA",
+  "log_level": "INFO"
+}
