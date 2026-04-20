@@ -1,7 +1,7 @@
 """Tests for vulnerability classifier."""
 
 import unittest
-from unittest.mock import Mock, patch
+from unittest.mock import Mock
 from VulnAutomate.classifier.vulnerability_classifier import VulnerabilityClassifier, ClassificationResult
 
 
@@ -10,7 +10,9 @@ class TestVulnerabilityClassifier(unittest.TestCase):
 
     def setUp(self):
         """Set up test fixtures."""
-        self.classifier = VulnerabilityClassifier(api_key="test-key")
+        # Mock LLM provider
+        self.mock_provider = Mock()
+        self.classifier = VulnerabilityClassifier(llm_provider=self.mock_provider)
 
     def test_classification_result(self):
         """Test ClassificationResult dataclass."""

@@ -11,6 +11,9 @@ from VulnAutomate.actions.app_upgrade import AppUpgradeHandler
 from VulnAutomate.actions.jira_ticket_creator import JiraTicketCreator
 from VulnAutomate.actions.documentation import DocumentationHandler
 from VulnAutomate.utils.config import Config
+from VulnAutomate.llm_providers import LLMProviderFactory
+from VulnAutomate.app_registry import AppRegistry
+from VulnAutomate.issue_tracker import SQLiteIssueStore, Issue, IssueSource
 
 logger = logging.getLogger(__name__)
 
@@ -38,10 +41,26 @@ class VulnAutomatePipeline:
         """
         self.config = config
         self.parser = PrismaParser()
-        self.classifier = VulnerabilityClassifier(api_key=config.anthropic_api_key)
+
+        # Initialize LLM provider
+        llm_provider = LLMProviderFactory.create(config.llm)
+        self.classifier = VulnerabilityClassifier(llm_provider=llm_provider)
+
         self.upgrade_handler = AppUpgradeHandler(repo_path=config.repo_path,
                                                   github_token=config.github_token)
         self.doc_handler = DocumentationHandler(output_dir=config.output_dir)
+
+        # Initialize issue tracking
+        self.issue_store = SQLiteIssueStore(config.database.name)
+
+        # Load app registry
+        self.app_registry = None
+        if Path(config.app_registry_file).exists():
+            try:
+                self.app_registry = AppRegistry.load_from_file(config.app_registry_file)
+                logger.info(f"Loaded app registry from {config.app_registry_file}")
+            except Exception as e:
+                logger.warning(f"Failed to load app registry: {e}")
 
         # Initialize Jira if configured
         self.jira_creator = None

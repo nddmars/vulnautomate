@@ -1,0 +1,145 @@
+{
+  "MyApplication": {
+    "description": "Main production application",
+    "owner_team": "Backend Team",
+    "components": {
+      "api-service": {
+        "description": "REST API microservice",
+        "owner_team": "Backend Team",
+        "critical": true,
+        "git_repos": [
+          {
+            "name": "api-service",
+            "url": "https://github.com/company/api-service.git",
+            "branch": "main",
+            "type": "component"
+          },
+          {
+            "name": "api-deployment",
+            "url": "https://github.com/company/api-deployment.git",
+            "branch": "main",
+            "type": "deployment"
+          }
+        ],
+        "app_servers": [
+          {
+            "name": "api-prod-1",
+            "host": "api1.prod.company.com",
+            "port": 8443,
+            "environment": "prod"
+          },
+          {
+            "name": "api-staging-1",
+            "host": "api1.staging.company.com",
+            "port": 8443,
+            "environment": "staging"
+          }
+        ],
+        "databases": [
+          {
+            "name": "production-db",
+            "host": "db.prod.rds.amazonaws.com",
+            "port": 5432,
+            "type": "postgresql",
+            "environment": "prod"
+          },
+          {
+            "name": "staging-db",
+            "host": "db.staging.rds.amazonaws.com",
+            "port": 5432,
+            "type": "postgresql",
+            "environment": "staging"
+          }
+        ]
+      },
+      "worker-service": {
+        "description": "Background job processing service",
+        "owner_team": "Platform Team",
+        "critical": false,
+        "git_repos": [
+          {
+            "name": "worker-service",
+            "url": "https://github.com/company/worker-service.git",
+            "branch": "main",
+            "type": "component"
+          }
+        ],
+        "app_servers": [
+          {
+            "name": "worker-prod-1",
+            "host": "worker1.prod.company.com",
+            "port": 5000,
+            "environment": "prod"
+          }
+        ],
+        "databases": [
+          {
+            "name": "production-cache",
+            "host": "cache.prod.redis.amazonaws.com",
+            "port": 6379,
+            "type": "redis",
+            "environment": "prod"
+          }
+        ]
+      },
+      "web-ui": {
+        "description": "Frontend web application",
+        "owner_team": "Frontend Team",
+        "critical": true,
+        "git_repos": [
+          {
+            "name": "web-ui",
+            "url": "https://github.com/company/web-ui.git",
+            "branch": "main",
+            "type": "component"
+          }
+        ],
+        "app_servers": [
+          {
+            "name": "web-cdn",
+            "host": "cdn.company.com",
+            "port": 443,
+            "environment": "prod"
+          }
+        ],
+        "databases": []
+      }
+    }
+  },
+  "DataPipeline": {
+    "description": "ETL and data processing platform",
+    "owner_team": "Data Team",
+    "components": {
+      "etl-pipeline": {
+        "description": "Data ETL pipeline",
+        "owner_team": "Data Team",
+        "critical": true,
+        "git_repos": [
+          {
+            "name": "etl-pipeline",
+            "url": "https://github.com/company/etl-pipeline.git",
+            "branch": "main",
+            "type": "component"
+          }
+        ],
+        "app_servers": [
+          {
+            "name": "pipeline-executor",
+            "host": "executor.data.company.com",
+            "port": 8080,
+            "environment": "prod"
+          }
+        ],
+        "databases": [
+          {
+            "name": "warehouse",
+            "host": "warehouse.data.company.com",
+            "port": 5432,
+            "type": "postgresql",
+            "environment": "prod"
+          }
+        ]
+      }
+    }
+  }
+}

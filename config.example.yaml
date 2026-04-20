@@ -1,0 +1,54 @@
+# VulnAutomate Configuration Example (YAML)
+
+# LLM Provider Configuration
+llm:
+  # Support for: claude, openai, google
+  provider: claude
+  model: claude-opus-4-6
+  # Or use environment variable: LLM_API_KEY or ANTHROPIC_API_KEY
+  api_key: ${LLM_API_KEY}
+  temperature: 0.7
+  max_tokens: 2000
+
+# Supported LLM options:
+# Claude:
+#   provider: claude
+#   model: claude-opus-4-6, claude-sonnet-4-5, claude-haiku-3-5
+#
+# OpenAI:
+#   provider: openai
+#   model: gpt-4, gpt-4-turbo, gpt-3.5-turbo
+#   api_endpoint: https://api.openai.com/v1  # optional
+#
+# Google Gemini:
+#   provider: google
+#   model: gemini-pro, gemini-pro-vision
+
+# Database Configuration
+database:
+  type: sqlite  # sqlite, postgresql, mysql
+  name: ./vuln_tracker.db
+  # For remote databases:
+  # host: localhost
+  # port: 5432
+  # username: vulnuser
+  # password: ${DB_PASSWORD}
+
+# GitHub Configuration
+github_token: ${GITHUB_TOKEN}
+
+# Jira Configuration
+jira_url: https://company.atlassian.net
+jira_username: ${JIRA_USERNAME}
+jira_api_token: ${JIRA_API_TOKEN}
+jira_project_key: INFRA
+
+# Application Registry
+app_registry_file: ./app_registry.json
+
+# Paths
+repo_path: ./target-repo
+output_dir: ./vulnerability_logs
+
+# Logging
+log_level: INFO  # DEBUG, INFO, WARNING, ERROR, CRITICAL
